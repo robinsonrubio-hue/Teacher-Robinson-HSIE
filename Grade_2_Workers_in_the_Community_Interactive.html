@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workers in the Community — Grade 2 Interactive English</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: ui-rounded, "Avenir Next", "Trebuchet MS", system-ui, sans-serif; }
+    .card { transition: transform .18s ease, box-shadow .18s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,23,42,.12); }
+    .btn { transition: transform .12s ease, opacity .12s ease; }
+    .btn:active { transform: scale(.97); }
+    .choice.selected { outline: 4px solid rgba(59,130,246,.25); }
+    .choice.correct { background:#dcfce7 !important; border-color:#22c55e !important; }
+    .choice.wrong { background:#fee2e2 !important; border-color:#ef4444 !important; }
+    .dropzone { min-height: 86px; }
+    .shake { animation: shake .35s; }
+    @keyframes shake { 25% { transform:translateX(-5px) } 50% { transform:translateX(5px) } 75% { transform:translateX(-4px) } }
+    .progress-bar { transition: width .35s ease; }
+    .print-only { display:none; }
+    @media print {
+      .no-print { display:none !important; }
+      .print-only { display:block; }
+      .card { box-shadow:none !important; break-inside:avoid; }
+    }
+  </style>
+</head>
+
+<body class="bg-sky-50 text-slate-800">
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-sky-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-sky-600 uppercase">Grade 2 English + HSIE</p>
+        <h1 class="text-xl md:text-2xl font-black">👷 Workers in the Community</h1>
+      </div>
+      <nav class="flex gap-2 text-sm font-bold">
+        <a href="#now" class="px-3 py-2 rounded-full bg-sky-100 hover:bg-sky-200">🏠 Now</a>
+        <a href="#past" class="px-3 py-2 rounded-full bg-amber-100 hover:bg-amber-200">⏳ Past</a>
+        <a href="#future" class="px-3 py-2 rounded-full bg-violet-100 hover:bg-violet-200">🚀 Future</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-7">
+    <section class="bg-gradient-to-br from-sky-500 via-cyan-500 to-blue-600 rounded-3xl p-6 md:p-10 text-white shadow-xl mb-7">
+      <div class="grid md:grid-cols-[1.3fr_.7fr] gap-7 items-center">
+        <div>
+          <p class="font-bold text-sky-100 mb-2">MISSION: COMMUNITY HELPERS</p>
+          <h2 class="text-4xl md:text-6xl font-black leading-tight">Who helps our community?</h2>
+          <p class="mt-4 text-lg text-sky-50 max-w-2xl">
+            Explore jobs, read short worker profiles, talk about work, compare the past and present,
+            and invent a job for the future.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="bg-white/20 px-3 py-2 rounded-full">👀 Look</span>
+            <span class="bg-white/20 px-3 py-2 rounded-full">📖 Read</span>
+            <span class="bg-white/20 px-3 py-2 rounded-full">🗣️ Speak</span>
+            <span class="bg-white/20 px-3 py-2 rounded-full">✍️ Write</span>
+          </div>
+        </div>
+        <div class="bg-white/15 rounded-3xl p-6 text-center">
+          <div class="text-8xl">👩‍⚕️ 👨‍🚒</div>
+          <div class="text-7xl mt-2">👩‍🏫 🧑‍🔧</div>
+          <p class="font-bold mt-4">Every worker has a job that can help people.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="no-print bg-white rounded-2xl p-4 shadow-sm mb-7">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-sm font-bold text-slate-500">Your learning journey</p>
+          <div id="scoreText" class="font-black text-lg">0 points</div>
+        </div>
+        <div class="w-full md:w-2/3 bg-slate-100 rounded-full h-4 overflow-hidden">
+          <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-sky-400 to-violet-500" style="width:0%"></div>
+        </div>
+        <button onclick="resetAll()" class="btn px-4 py-2 rounded-xl bg-slate-100 font-bold hover:bg-slate-200">↻ Reset</button>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="now" class="mb-12">
+      <div class="flex items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-200 text-sky-800 font-black text-sm">SECTION 1 • WEEKS 1–3</span>
+          <h2 class="text-3xl font-black mt-2">🏘️ Workers in Our Community</h2>
+          <p class="text-slate-600 mt-1">Vocabulary • reading • speaking • why jobs matter</p>
+        </div>
+        <div class="hidden md:block text-5xl">👩‍⚕️ 👨‍🚒 👩‍🏫 🧑‍🔧</div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- A1 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-sky-100">
+          <div class="flex justify-between gap-3">
+            <h3 class="text-xl font-black">1. Picture Job Match</h3>
+            <span class="text-2xl">🖼️</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-1">Choose the word that matches the big picture.</p>
+          <div id="jobMatch" class="mt-5"></div>
+        </article>
+
+        <!-- A2 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-sky-100">
+          <div class="flex justify-between gap-3">
+            <h3 class="text-xl font-black">2. Who Am I?</h3>
+            <span class="text-2xl">🔎</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-1">Read the clue. Pick the worker.</p>
+          <div id="whoAmI" class="mt-5"></div>
+        </article>
+
+        <!-- A3 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-sky-100">
+          <div class="flex justify-between gap-3">
+            <h3 class="text-xl font-black">3. Read a Worker Profile</h3>
+            <span class="text-2xl">📖</span>
+          </div>
+          <div class="mt-4 bg-sky-50 rounded-2xl p-4">
+            <div class="text-6xl">👩‍⚕️</div>
+            <h4 class="font-black text-lg mt-2">Meet Mia the Nurse</h4>
+            <p class="mt-2 leading-relaxed">
+              Mia is a nurse. She works with doctors and helps care for people who are sick or hurt.
+              She listens to patients, checks how they feel, and helps them stay safe and healthy.
+            </p>
+          </div>
+          <div id="profileQuestions" class="mt-4"></div>
+        </article>
+
+        <!-- A4 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-sky-100">
+          <div class="flex justify-between gap-3">
+            <h3 class="text-xl font-black">4. Community Voice</h3>
+            <span class="text-2xl">🗣️</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-1">Build a sentence and explain your idea.</p>
+          <div class="mt-5 space-y-3">
+            <label class="font-bold">I would like to be a...</label>
+            <select id="jobChoice" class="w-full p-3 rounded-xl border-2 border-sky-100 bg-white">
+              <option value="">Choose a job</option>
+              <option>nurse</option><option>firefighter</option><option>teacher</option>
+              <option>garbage collector</option><option>builder</option><option>doctor</option>
+            </select>
+            <label class="font-bold">because I can...</label>
+            <select id="reasonChoice" class="w-full p-3 rounded-xl border-2 border-sky-100 bg-white">
+              <option value="">Choose an action</option>
+              <option>help people</option><option>keep people safe</option>
+              <option>teach children</option><option>keep the community clean</option>
+              <option>build useful places</option>
+            </select>
+            <button onclick="makeSentence()" class="btn w-full py-3 rounded-xl bg-sky-500 text-white font-black hover:bg-sky-600">Build My Sentence ✨</button>
+            <div id="sentenceResult" class="hidden bg-emerald-50 border-2 border-emerald-200 rounded-xl p-4 font-black"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="past" class="mb-12">
+      <div class="flex items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-800 font-black text-sm">SECTION 2 • WEEKS 4–6</span>
+          <h2 class="text-3xl font-black mt-2">⏳ Jobs Long Ago</h2>
+          <p class="text-slate-600 mt-1">Compare • infer • describe tools • connect past and present</p>
+        </div>
+        <div class="hidden md:block text-6xl">🕯️ 🐎 🔨</div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- B1 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-amber-100">
+          <h3 class="text-xl font-black">1. Past or Present?</h3>
+          <p class="text-slate-600 text-sm mt-1">Sort the job cards. Some jobs can have a similar job today!</p>
+          <div id="timeSort" class="mt-5"></div>
+        </article>
+
+        <!-- B2 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-amber-100">
+          <h3 class="text-xl font-black">2. Tool Detective</h3>
+          <p class="text-slate-600 text-sm mt-1">Which tool fits the worker?</p>
+          <div id="toolDetective" class="mt-5"></div>
+        </article>
+
+        <!-- B3 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-amber-100">
+          <h3 class="text-xl font-black">3. Compare It!</h3>
+          <p class="text-slate-600 text-sm mt-1">Choose the best comparison sentence.</p>
+          <div id="compareQuiz" class="mt-5"></div>
+        </article>
+
+        <!-- B4 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-amber-100">
+          <h3 class="text-xl font-black">4. Historical Job Detective</h3>
+          <p class="text-slate-600 text-sm mt-1">Use the clues to make a thoughtful guess.</p>
+          <div id="historyDetective" class="mt-5"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="future" class="mb-12">
+      <div class="flex items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-violet-200 text-violet-800 font-black text-sm">SECTION 3 • WEEKS 7–9</span>
+          <h2 class="text-3xl font-black mt-2">🚀 Jobs of the Future</h2>
+          <p class="text-slate-600 mt-1">Imagine • predict • design • present</p>
+        </div>
+        <div class="hidden md:block text-6xl">🤖 🛰️ 🌱</div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- C1 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-violet-100">
+          <h3 class="text-xl font-black">1. Future Job Quiz</h3>
+          <p class="text-slate-600 text-sm mt-1">Which idea could help a future community?</p>
+          <div id="futureQuiz" class="mt-5"></div>
+        </article>
+
+        <!-- C2 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-violet-100">
+          <h3 class="text-xl font-black">2. Technology Changes Work</h3>
+          <p class="text-slate-600 text-sm mt-1">Choose the sentence that makes the most sense.</p>
+          <div id="techChange" class="mt-5"></div>
+        </article>
+
+        <!-- C3 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-violet-100">
+          <h3 class="text-xl font-black">3. Invent a Future Job</h3>
+          <p class="text-slate-600 text-sm mt-1">Create a job profile. This is a creative task—there can be many good answers!</p>
+          <div class="grid sm:grid-cols-2 gap-3 mt-5">
+            <input id="futureJob" class="p-3 rounded-xl border-2 border-violet-100" placeholder="Job name" />
+            <input id="futureTool" class="p-3 rounded-xl border-2 border-violet-100" placeholder="Tool / technology" />
+            <input id="futurePlace" class="p-3 rounded-xl border-2 border-violet-100" placeholder="Where do they work?" />
+            <input id="futureHelp" class="p-3 rounded-xl border-2 border-violet-100" placeholder="How do they help?" />
+          </div>
+          <button onclick="createFutureProfile()" class="btn w-full mt-4 py-3 rounded-xl bg-violet-500 text-white font-black hover:bg-violet-600">Create My Future Worker 🚀</button>
+          <div id="futureProfile" class="hidden mt-4 rounded-2xl bg-violet-50 border-2 border-violet-200 p-5"></div>
+        </article>
+
+        <!-- C4 -->
+        <article class="card bg-white rounded-3xl p-5 shadow-md border border-violet-100">
+          <h3 class="text-xl font-black">4. Mini Presentation Planner</h3>
+          <p class="text-slate-600 text-sm mt-1">Prepare what you will say to the class.</p>
+          <div class="mt-5 space-y-3">
+            <div class="bg-violet-50 rounded-xl p-4">
+              <p class="font-black">Sentence 1</p>
+              <p>“My future job is a <span class="font-black">__________</span>.”</p>
+            </div>
+            <div class="bg-violet-50 rounded-xl p-4">
+              <p class="font-black">Sentence 2</p>
+              <p>“This worker uses <span class="font-black">__________</span>.”</p>
+            </div>
+            <div class="bg-violet-50 rounded-xl p-4">
+              <p class="font-black">Sentence 3</p>
+              <p>“This job is important because <span class="font-black">__________</span>.”</p>
+            </div>
+            <textarea id="presentation" rows="4" class="w-full p-3 rounded-xl border-2 border-violet-100" placeholder="Type or ask a partner to help you complete your ideas..."></textarea>
+            <button onclick="savePresentation()" class="btn w-full py-3 rounded-xl bg-violet-500 text-white font-black hover:bg-violet-600">Save My Plan ⭐</button>
+            <div id="presentationSaved" class="hidden bg-emerald-50 border-2 border-emerald-200 p-3 rounded-xl font-bold">Great! Your presentation plan is ready.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="no-print bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+      <h2 class="text-2xl font-black">🌟 Exit Ticket</h2>
+      <p class="text-slate-600 mt-1">Finish one sentence before you leave.</p>
+      <div class="mt-4 grid md:grid-cols-3 gap-3">
+        <button onclick="exitTicket('present')" class="btn p-4 rounded-2xl bg-sky-50 border-2 border-sky-100 font-bold hover:bg-sky-100">Today I learned that workers...</button>
+        <button onclick="exitTicket('past')" class="btn p-4 rounded-2xl bg-amber-50 border-2 border-amber-100 font-bold hover:bg-amber-100">A job in the past was different because...</button>
+        <button onclick="exitTicket('future')" class="btn p-4 rounded-2xl bg-violet-50 border-2 border-violet-100 font-bold hover:bg-violet-100">In the future, a worker might...</button>
+      </div>
+      <div id="exitResult" class="mt-4"></div>
+    </section>
+
+    <footer class="text-center text-sm text-slate-500 py-8">
+      Grade 2 • Workers in the Community • Interactive English learning resource
+    </footer>
+  </main>
+
+<script>
+/* =========================================================
+   EDITABLE QUESTION / ACTIVITY DATA
+   Add, remove, or change objects below to expand the resource.
+   ========================================================= */
+const activityData = {
+  jobMatch: [
+    {image:"👩‍⚕️", answer:"nurse", options:["nurse","builder","firefighter","teacher"]},
+    {image:"👨‍🚒", answer:"firefighter", options:["doctor","firefighter","teacher","builder"]},
+    {image:"👩‍🏫", answer:"teacher", options:["teacher","nurse","builder","garbage collector"]},
+    {image:"🧑‍🔧", answer:"builder", options:["nurse","teacher","builder","firefighter"]},
+    {image:"🧹", answer:"garbage collector", options:["garbage collector","doctor","teacher","builder"]}
+  ],
+  whoAmI: [
+    {clue:"I help people who are sick or hurt. I may work in a hospital.", answer:"nurse", options:["nurse","builder","teacher"]},
+    {clue:"I help keep people safe when there is a fire.", answer:"firefighter", options:["firefighter","doctor","garbage collector"]},
+    {clue:"I help children learn new things.", answer:"teacher", options:["teacher","builder","nurse"]},
+    {clue:"I help keep the community clean by collecting rubbish.", answer:"garbage collector", options:["builder","garbage collector","firefighter"]}
+  ],
+  profileQuestions: [
+    {q:"What is Mia's job?", answer:"nurse", options:["nurse","teacher","builder"]},
+    {q:"Why is her job important?", answer:"She helps care for people.", options:["She helps care for people.","She builds houses.","She teaches swimming."]}
+  ],
+  timeSort: [
+    {text:"A person uses a horse and cart to carry goods.", correct:"past"},
+    {text:"A worker uses a modern rubbish truck.", correct:"present"},
+    {text:"A blacksmith makes useful metal tools by hand.", correct:"past"},
+    {text:"A teacher uses a computer to prepare a lesson.", correct:"present"}
+  ],
+  toolDetective: [
+    {worker:"Blacksmith 🔨", answer:"hammer", options:["hammer","tablet","stethoscope"]},
+    {worker:"Nurse 👩‍⚕️", answer:"stethoscope", options:["horse","stethoscope","anvil"]},
+    {worker:"Teacher 👩‍🏫", answer:"computer", options:["computer","forge","cart"]},
+    {worker:"Builder 🧑‍🔧", answer:"hammer", options:["hammer","stethoscope","book only"]}
+  ],
+  compareQuiz: [
+    {q:"Which sentence shows change over time?", answer:"Workers can use new technology to do some jobs today.", options:["Workers can use new technology to do some jobs today.","All jobs are exactly the same.","People never use tools at work."]},
+    {q:"Which sentence shows continuity?", answer:"People still need workers who help their community.", options:["People still need workers who help their community.","No one needs community workers.","Every job has disappeared."]},
+    {q:"Which is a good past/present comparison?", answer:"A worker long ago might use hand tools, while a worker today may use machines.", options:["A worker long ago might use hand tools, while a worker today may use machines.","Past and present are always identical.","Workers never use tools."]}
+  ],
+  historyDetective: [
+    {clue:"I work with hot metal. I use a hammer and make useful objects.", answer:"blacksmith", options:["blacksmith","nurse","teacher"]},
+    {clue:"I travel with goods using a horse and cart. I help move things.", answer:"carter / carrier", options:["carter / carrier","doctor","firefighter"]},
+    {clue:"I make things by hand and use simple tools. My work may help people build or repair things.", answer:"craft worker", options:["craft worker","nurse","teacher"]}
+  ],
+  futureQuiz: [
+    {q:"Which could be a useful future job?", answer:"Robot safety helper", options:["Robot safety helper","Cloud painter only","Invisible nap worker"]},
+    {q:"Why might new jobs appear?", answer:"People may need new skills for new technology or problems.", options:["People may need new skills for new technology or problems.","People will stop needing communities.","Technology never changes."]},
+    {q:"Which idea could help the environment?", answer:"A clean-energy designer", options:["A clean-energy designer","A rubbish thrower","A smoke maker"]}
+  ],
+  techChange: [
+    {q:"How can technology change a job?", answer:"It can give workers new tools and ways to work.", options:["It can give workers new tools and ways to work.","It makes every job disappear.","It means workers never need to learn."]},
+    {q:"What might a future teacher use?", answer:"Digital learning tools", options:["Digital learning tools","Only a stone","Only a horse"]}
+  ]
+};
+
+let score = Number(localStorage.getItem("workerScore") || 0);
+let completed = Number(localStorage.getItem("workerCompleted") || 0);
+const totalActivities = 12;
+
+function updateProgress() {
+  document.getElementById("scoreText").textContent = `${score} points`;
+  document.getElementById("progressBar").style.width = `${Math.min(100, (completed / totalActivities) * 100)}%`;
+  localStorage.setItem("workerScore", score);
+  localStorage.setItem("workerCompleted", completed);
+}
+
+function award(points=1) {
+  score += points;
+  completed = Math.min(totalActivities, completed + 1);
+  updateProgress();
+}
+
+function feedback(el, good, message) {
+  el.innerHTML = `<div class="mt-3 p-3 rounded-xl ${good ? 'bg-emerald-50 text-emerald-800 border-2 border-emerald-200' : 'bg-rose-50 text-rose-800 border-2 border-rose-200'} font-bold">${good ? "✅ " : "💡 "}${message}</div>`;
+}
+
+function renderMCQ(containerId, data, titlePrefix="Question") {
+  const container = document.getElementById(containerId);
+  let index = 0, locked = false;
+  function draw() {
+    const item = data[index];
+    locked = false;
+    container.innerHTML = `
+      <div class="bg-slate-50 rounded-2xl p-4">
+        <div class="text-xs font-black text-slate-500 uppercase">${titlePrefix} ${index+1} of ${data.length}</div>
+        <p class="font-black text-lg mt-2">${item.q || item.clue || item.worker}</p>
+        ${item.image ? `<div class="text-8xl text-center py-5">${item.image}</div>` : ""}
+        <div class="grid sm:grid-cols-2 gap-2 mt-4">
+          ${item.options.map((o,i)=>`<button class="choice text-left p-3 rounded-xl border-2 border-white bg-white hover:bg-sky-50 font-bold" data-i="${i}">${o}</button>`).join("")}
+        </div>
+        <div id="${containerId}Feedback"></div>
+      </div>`;
+    container.querySelectorAll(".choice").forEach(btn=>{
+      btn.onclick=()=>{
+        if(locked) return;
+        const chosen=item.options[Number(btn.dataset.i)];
+        if(chosen===item.answer){
+          btn.classList.add("correct");
+          feedback(document.getElementById(containerId+"Feedback"), true, "Great thinking!");
+          locked=true; award(1);
+          setTimeout(()=>{ index=(index+1)%data.length; draw(); }, 800);
+        } else {
+          btn.classList.add("wrong");
+          feedback(document.getElementById(containerId+"Feedback"), false, "Try again. Look at the clue and think about the worker's job.");
+        }
+      };
+    });
+  }
+  draw();
+}
+
+function renderProfileQuestions() {
+  const c=document.getElementById("profileQuestions");
+  let i=0, done=false;
+  function draw(){
+    const item=activityData.profileQuestions[i];
+    c.innerHTML=`<div class="bg-white rounded-xl border p-4">
+      <p class="font-black">${item.q}</p>
+      <div class="grid gap-2 mt-3">${item.options.map((o,n)=>`<button class="choice p-3 rounded-xl bg-slate-50 border-2 text-left font-bold" data-i="${n}">${o}</button>`).join("")}</div>
+      <div id="profileFeedback"></div></div>`;
+    c.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+      const chosen=item.options[+b.dataset.i];
+      if(chosen===item.answer){
+        b.classList.add("correct"); feedback(document.getElementById("profileFeedback"),true,"Yes! You understood the profile.");
+        if(i===activityData.profileQuestions.length-1 && !done){done=true;award(1);}
+        else setTimeout(()=>{i++;draw();},700);
+      } else {
+        b.classList.add("wrong"); feedback(document.getElementById("profileFeedback"),false,"Read the profile again and look for the key words.");
+      }
+    });
+  }
+  draw();
+}
+
+function renderJobMatch(){
+  const c=document.getElementById("jobMatch"); let i=0, done=false;
+  function draw(){
+    const item=activityData.jobMatch[i];
+    c.innerHTML=`<div class="text-center bg-sky-50 rounded-2xl p-5">
+      <div class="text-9xl">${item.image}</div>
+      <p class="font-black mt-2">Who is this worker?</p>
+      <div class="grid grid-cols-2 gap-2 mt-4">${item.options.map((o,n)=>`<button class="choice p-3 rounded-xl bg-white border-2 font-black" data-i="${n}">${o}</button>`).join("")}</div>
+      <div id="jobMatchFeedback"></div></div>`;
+    c.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+      const chosen=item.options[+b.dataset.i];
+      if(chosen===item.answer){
+        b.classList.add("correct"); feedback(document.getElementById("jobMatchFeedback"),true,"Correct!");
+        if(i===activityData.jobMatch.length-1 && !done){done=true;award(1);}
+        else setTimeout(()=>{i++;draw();},650);
+      } else {b.classList.add("wrong");feedback(document.getElementById("jobMatchFeedback"),false,"Look carefully at the picture.");}
+    });
+  } draw();
+}
+
+function makeSentence(){
+  const j=document.getElementById("jobChoice").value, r=document.getElementById("reasonChoice").value, out=document.getElementById("sentenceResult");
+  if(!j||!r){out.className="bg-amber-50 border-2 border-amber-200 rounded-xl p-4 font-bold";out.textContent="Choose a job and a reason first.";return;}
+  out.className="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-4 font-black";
+  out.textContent=`I would like to be a ${j} because I can ${r}.`;
+  award(1);
+}
+
+function renderTimeSort(){
+  const c=document.getElementById("timeSort");
+  c.innerHTML=`<div class="space-y-3">${activityData.timeSort.map((x,i)=>`
+    <div class="bg-slate-50 rounded-xl p-3">
+      <p class="font-bold">${x.text}</p>
+      <div class="flex gap-2 mt-2">
+        <button class="choice flex-1 p-2 rounded-lg bg-white border-2 font-bold" data-id="${i}" data-v="past">⏳ Past</button>
+        <button class="choice flex-1 p-2 rounded-lg bg-white border-2 font-bold" data-id="${i}" data-v="present">📱 Present</button>
+      </div>
+      <div id="sortfb${i}"></div>
+    </div>`).join("")}</div>`;
+  let right=0, counted=false;
+  c.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.id, ok=b.dataset.v===activityData.timeSort[i].correct;
+    if(ok){b.classList.add("correct");feedback(document.getElementById("sortfb"+i),true,"Good sorting!");right++;b.disabled=true;
+      if(right===activityData.timeSort.length&&!counted){counted=true;award(1);}
+    } else {b.classList.add("wrong");feedback(document.getElementById("sortfb"+i),false,"Try again. Think about the clues.");}
+  });
+}
+
+function renderToolDetective(){
+  const c=document.getElementById("toolDetective"); let i=0,done=false;
+  function draw(){
+    const x=activityData.toolDetective[i];
+    c.innerHTML=`<div class="bg-amber-50 rounded-2xl p-5"><div class="text-5xl">${x.worker.split(" ")[0]}</div><p class="font-black text-lg mt-2">${x.worker}</p><p class="text-sm text-slate-600">Choose the best tool.</p>
+      <div class="grid grid-cols-2 gap-2 mt-3">${x.options.map((o,n)=>`<button class="choice p-3 rounded-xl bg-white border-2 font-bold" data-i="${n}">${o}</button>`).join("")}</div><div id="toolfb"></div></div>`;
+    c.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+      if(x.options[+b.dataset.i]===x.answer){b.classList.add("correct");feedback(document.getElementById("toolfb"),true,"Excellent detective work!");if(i===activityData.toolDetective.length-1&&!done){done=true;award(1);}else setTimeout(()=>{i++;draw()},650);}
+      else {b.classList.add("wrong");feedback(document.getElementById("toolfb"),false,"Think about what this worker needs to do the job.");}
+    });
+  } draw();
+}
+
+function renderSimple(containerId,data){
+  const c=document.getElementById(containerId); let i=0,done=false;
+  function draw(){
+    const x=data[i];
+    c.innerHTML=`<div class="bg-slate-50 rounded-2xl p-4"><p class="font-black">${x.q||x.clue}</p><div class="grid gap-2 mt-4">${x.options.map((o,n)=>`<button class="choice text-left p-3 rounded-xl bg-white border-2 font-bold" data-i="${n}">${o}</button>`).join("")}</div><div id="simplefb"></div></div>`;
+    c.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+      if(x.options[+b.dataset.i]===x.answer){b.classList.add("correct");feedback(document.getElementById("simplefb"),true,"That is a strong answer!");if(i===data.length-1&&!done){done=true;award(1);}else setTimeout(()=>{i++;draw()},700);}
+      else {b.classList.add("wrong");feedback(document.getElementById("simplefb"),false,"Not quite. Read the question again.");}
+    });
+  } draw();
+}
+
+function createFutureProfile(){
+  const job=document.getElementById("futureJob").value.trim()||"future helper";
+  const tool=document.getElementById("futureTool").value.trim()||"smart technology";
+  const place=document.getElementById("futurePlace").value.trim()||"the community";
+  const help=document.getElementById("futureHelp").value.trim()||"help people";
+  const out=document.getElementById("futureProfile");
+  out.classList.remove("hidden");
+  out.innerHTML=`<div class="text-6xl mb-2">🤖</div><h4 class="text-2xl font-black">${job}</h4><p class="mt-2"><b>Tool:</b> ${tool}</p><p><b>Workplace:</b> ${place}</p><p><b>Community purpose:</b> ${help}</p><p class="mt-3 font-black text-violet-700">Sentence: “My future job is a ${job}. This worker uses ${tool} to ${help}.”</p>`;
+  award(1);
+}
+
+function savePresentation(){
+  const text=document.getElementById("presentation").value.trim(), out=document.getElementById("presentationSaved");
+  if(!text){out.className="bg-amber-50 border-2 border-amber-200 p-3 rounded-xl font-bold";out.textContent="Add a few ideas first.";out.classList.remove("hidden");return;}
+  out.className="bg-emerald-50 border-2 border-emerald-200 p-3 rounded-xl font-bold";out.textContent="⭐ Great! Your presentation plan is ready.";out.classList.remove("hidden");award(1);
+}
+
+function exitTicket(type){
+  const prompts={
+    present:"Today I learned that workers help our community by __________.",
+    past:"A job in the past was different because __________.",
+    future:"In the future, a worker might __________."
+  };
+  document.getElementById("exitResult").innerHTML=`<div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-100"><p class="font-black">${prompts[type]}</p><textarea class="mt-3 w-full p-3 rounded-xl border-2" rows="2" placeholder="Write, draw, or tell a partner your answer."></textarea></div>`;
+}
+
+function resetAll(){
+  if(confirm("Reset your score and activity progress?")){
+    localStorage.removeItem("workerScore"); localStorage.removeItem("workerCompleted"); location.reload();
+  }
+}
+
+renderJobMatch();
+renderMCQ("whoAmI", activityData.whoAmI, "Clue");
+renderProfileQuestions();
+renderTimeSort();
+renderToolDetective();
+renderSimple("compareQuiz", activityData.compareQuiz);
+renderSimple("historyDetective", activityData.historyDetective);
+renderSimple("futureQuiz", activityData.futureQuiz);
+renderSimple("techChange", activityData.techChange);
+updateProgress();
+</script>
+</body>
+</html>
